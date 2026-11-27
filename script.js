@@ -1,31 +1,41 @@
-
 // Mobile Menu
 
 const menu = document.getElementById("menu");
 const nav = document.getElementById("nav");
 
-menu.addEventListener("click", () => {
-    nav.classList.toggle("active");
+if (menu && nav) {
 
-    menu.textContent =
-        nav.classList.contains("active") ? "✕" : "☰";
-});
+    menu.addEventListener("click", () => {
 
-document.querySelectorAll("#nav a").forEach(link => {
-    link.addEventListener("click", () => {
-        nav.classList.remove("active");
-        menu.textContent = "☰";
+        nav.classList.toggle("active");
+
+        menu.textContent =
+            nav.classList.contains("active") ? "✕" : "☰";
+
     });
-});
+
+    document.querySelectorAll("#nav a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            nav.classList.remove("active");
+            menu.textContent = "☰";
+
+        });
+
+    });
+
+}
 
 
 // Typing Animation
 
 const words = [
-    "Developer",
-    "Programmer",
-    "Creator",
-    "Innovator"
+    "Web Developer",
+    "Singer",
+    "Writer",
+    "Content Creator",
+    "Video Editor"
 ];
 
 let word = 0;
@@ -43,25 +53,35 @@ function typingEffect() {
     element.textContent = current.substring(0, letter);
 
     if (!deleting) {
+
         letter++;
 
         if (letter > current.length) {
+
             deleting = true;
+
             setTimeout(typingEffect, 1200);
+
             return;
         }
 
     } else {
+
         letter--;
 
         if (letter < 0) {
+
             letter = 0;
             deleting = false;
+
             word = (word + 1) % words.length;
+
         }
+
     }
 
     setTimeout(typingEffect, deleting ? 60 : 110);
+
 }
 
 typingEffect();
