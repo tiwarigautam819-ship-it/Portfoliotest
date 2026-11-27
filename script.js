@@ -48,7 +48,7 @@ function typingEffect() {
 
     if (!element) return;
 
-    let current = words[word];
+    const current = words[word];
 
     element.textContent = current.substring(0, letter);
 
@@ -61,8 +61,8 @@ function typingEffect() {
             deleting = true;
 
             setTimeout(typingEffect, 1200);
-
             return;
+
         }
 
     } else {
@@ -85,3 +85,23 @@ function typingEffect() {
 }
 
 typingEffect();
+
+
+// WhatsApp Contact Form
+
+function sendWhatsApp(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (!message) return;
+
+    const phone = "918955931061";
+
+    const url = "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+}
