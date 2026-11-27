@@ -1,4 +1,4 @@
-// Mobile Menu
+// MOBILE MENU
 
 const menu = document.getElementById("menu");
 const nav = document.getElementById("nav");
@@ -28,7 +28,7 @@ if (menu && nav) {
 }
 
 
-// Typing Animation
+// TYPING ANIMATION
 
 const words = [
     "Web Developer",
@@ -59,7 +59,6 @@ function typingEffect() {
         if (letter > current.length) {
 
             deleting = true;
-
             setTimeout(typingEffect, 1200);
             return;
 
@@ -73,7 +72,6 @@ function typingEffect() {
 
             letter = 0;
             deleting = false;
-
             word = (word + 1) % words.length;
 
         }
@@ -84,24 +82,37 @@ function typingEffect() {
 
 }
 
+
+// Start Typing
+
 typingEffect();
 
 
-// WhatsApp Contact Form
+// CONTACT FORM - WHATSAPP
 
-function sendWhatsApp(event) {
+const contactForm = document.getElementById("contactForm");
 
-    event.preventDefault();
+if (contactForm) {
 
-    const message = document.getElementById("message").value.trim();
+    contactForm.addEventListener("submit", function(event) {
 
-    if (!message) return;
+        event.preventDefault();
 
-    const phone = "918955931061";
+        const message = document.getElementById("message").value.trim();
 
-    const url = "https://wa.me/" + phone +
-        "?text=" + encodeURIComponent(message);
+        if (!message) {
+            alert("Please write a message!");
+            return;
+        }
 
-    window.open(url, "_blank");
+        const phone = "918955932061";
+
+        const url =
+            "https://wa.me/" + phone +
+            "?text=" + encodeURIComponent(message);
+
+        window.location.href = url;
+
+    });
 
 }
